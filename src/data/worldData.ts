@@ -544,6 +544,23 @@ export const LANDMARKS: LandmarkConfig[] = [
     organization: "Isle of Palms (IOP), SC",
     summary:
       "A Lowcountry pastel beach cottage and sandy Atlantic shoreline on Isle of Palms—celebrating time outdoors with my wife, our 2-year-old daughter, and Murphy the Boykin Spaniel.",
+    images: [
+      {
+        src: "/images/iop/murphy-in-pool.jpg",
+        alt: "Murphy the Boykin Spaniel cooling off in a blue pool",
+        caption: "Murphy cooling off",
+      },
+      {
+        src: "/images/iop/murphy-beach-combers.jpg",
+        alt: "A family and their dog enjoying a cloudy day on an Isle of Palms beach",
+        caption: "Beachcombing on Isle of Palms",
+      },
+      {
+        src: "/images/iop/murphy-on-the-rug.jpg",
+        alt: "Murphy the Boykin Spaniel relaxing on a patterned rug at home",
+        caption: "A quiet moment at home",
+      },
+    ],
     metrics: [
       { label: "Family", value: "Wife & Daughter" },
       { label: "Toddler", value: "2 Years Old" },

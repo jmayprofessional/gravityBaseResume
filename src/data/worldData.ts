@@ -209,6 +209,18 @@ export const LANDMARKS: LandmarkConfig[] = [
     organization: "The Informatics Applications Group (TIAG)",
     summary:
       "Twin-wing federal command campus honoring the turnaround of the Defense Veterans Eye Injury and Vision Registry (DVEIVR) after a prior contractor delivery failure.",
+    images: [
+      {
+        src: "/images/dveivr/dveivr-registry-overview.png",
+        alt: "DVEIVR registry overview describing data collection, research access, and military eye-care support",
+        caption: "DVEIVR registry and research overview",
+      },
+      {
+        src: "/images/dveivr/disruptive-tech-awards-2023.jpg",
+        alt: "2023 Disruptive Tech Award winners announcement listing the SDK Software Development Toolkit for NIWC and DHA",
+        caption: "2023 Disruptive Tech Award recognition",
+      },
+    ],
     metrics: [
       { label: "Platform", value: "DVEIVR" },
       { label: "Impact", value: "Congressional" },

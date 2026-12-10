@@ -55,7 +55,7 @@ export const PROFILE: Profile = {
     "Cut production defects by 30% through TDD, defect triage, and AI-assisted QA workflows",
     "Earned Naval Information Warfare Center (NIWC) recognition for reusable Vue.js SDK innovation",
   ],
-  avatarUrl: "/avatar.svg",
+  avatarUrl: "/images/joshua-may-avatar.jpg",
   education: "Bachelor of Arts — Sociology",
 };
 

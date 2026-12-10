@@ -432,6 +432,23 @@ export const LANDMARKS: LandmarkConfig[] = [
     organization: "Charleston Peninsula Arena",
     summary:
       "A legendary barn with two sheets of ice, home to epic beer league hockey games in North Charleston. An ancient roof reveals the two ice sheets below—celebrating a love for playing hockey and fueling my interest in hockey analytics.",
+    images: [
+      {
+        src: "/images/hockey/beer-league-video-review.png",
+        alt: "Hockey video analytics dashboard showing clip review, player targeting, and verified play-by-play events",
+        caption: "Beer league video analysis tracker",
+      },
+      {
+        src: "/images/hockey/puck-norris-league-champions.jpg",
+        alt: "Joshua celebrating a Puck Norris league championship while raising the trophy over his head",
+        caption: "League champions — Puck Norris",
+      },
+      {
+        src: "/images/hockey/trash-pandas-league-champions.jpg",
+        alt: "Joshua celebrating with the Trash Pandas after a league championship while holding the team trophy",
+        caption: "League champions — Trash Pandas",
+      },
+    ],
     metrics: [
       { label: "On the Ice", value: "Hockey" },
       { label: "Side Lab", value: "Analytics" },

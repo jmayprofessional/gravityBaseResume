@@ -58,7 +58,11 @@ export function LandmarkDetailPanel() {
         <p className="text-sm leading-relaxed text-[#354945]">{cfg.summary}</p>
 
         {cfg.images && cfg.images.length > 0 && (
-          <LandmarkImageCarousel key={cfg.id} images={cfg.images} />
+          <LandmarkImageCarousel
+            key={cfg.id}
+            label={cfg.name}
+            images={cfg.images}
+          />
         )}
 
         {/* Tinted Metrics Grid */}
@@ -150,8 +154,10 @@ export function LandmarkDetailPanel() {
 }
 
 function LandmarkImageCarousel({
+  label,
   images,
 }: {
+  label: string;
   images: NonNullable<LandmarkConfig["images"]>;
 }) {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -166,7 +172,7 @@ function LandmarkImageCarousel({
 
   return (
     <section
-      aria-label="Shimano career photos"
+      aria-label={`${label} photos`}
       aria-roledescription="carousel"
       className="space-y-2"
     >
@@ -181,7 +187,7 @@ function LandmarkImageCarousel({
         <button
           type="button"
           onClick={showPrevious}
-          aria-label="Show previous Shimano photo"
+          aria-label={`Show previous ${label} photo`}
           className="absolute left-2 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-[#1C2B29] shadow transition-colors hover:bg-white"
         >
           <ArrowLeft className="h-4 w-4" />
@@ -189,7 +195,7 @@ function LandmarkImageCarousel({
         <button
           type="button"
           onClick={showNext}
-          aria-label="Show next Shimano photo"
+          aria-label={`Show next ${label} photo`}
           className="absolute right-2 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-[#1C2B29] shadow transition-colors hover:bg-white"
         >
           <ArrowRight className="h-4 w-4" />

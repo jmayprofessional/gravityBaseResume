@@ -401,9 +401,9 @@ export const LANDMARKS: LandmarkConfig[] = [
   {
     id: "charleston-hockey-arena",
     order: 9,
-    name: "Charleston Hockey & Analytics Arena",
-    shortLabel: "Hockey Arena",
-    subtitle: "Ice Hockey, Shot Charts & Analytics · Upper Peninsula",
+    name: "Charleston Ice Palace",
+    shortLabel: "Charleston Ice Palace",
+    subtitle: "Ice Hockey, Hockey Data Dashboards, Hockey Analytics",
     category: "Lifestyle",
     accentColor: "#2F6F95",
     tintBg: "#EEF6FA",
@@ -414,21 +414,21 @@ export const LANDMARKS: LandmarkConfig[] = [
     roleTitle: "Player & Hockey Analytics Enthusiast",
     organization: "Charleston Peninsula Arena",
     summary:
-      "A full-scale barrel-vaulted hockey arena on the Upper Peninsula—with a skylight roof revealing the ice sheet below—celebrating a love for playing hockey and dabbling in hockey analytics.",
+      "A legendary barn with two sheets of ice, home to epic beer league hockey games in North Charleston. An ancient roof reveals the two ice sheets below—celebrating a love for playing hockey and fueling my interest in hockey analytics.",
     metrics: [
       { label: "On the Ice", value: "Hockey" },
       { label: "Side Lab", value: "Analytics" },
       { label: "Models", value: "xG & Shots" },
-      { label: "Arena", value: "Peninsula" },
+      { label: "Arena", value: "North Charleston" },
     ],
     sections: [
       {
         heading: "Playing Hockey",
-        body: "Nothing beats lacing up the skates for fast-paced team hockey—reading plays in real time, communicating under pressure, and leaving it all on the ice.",
+        body: "Nothing beats lacing up the skates with the boys for some super late beer league hockey, wheel, snipe, celly!",
       },
       {
         heading: "Dabbling in Hockey Analytics",
-        body: "Off the ice, I enjoy exploring hockey analytics: breaking down shot charts, expected goals (xG), possession trends, and turning raw play-by-play data into clear visual stories.",
+        body: "Off the ice, I enjoy exploring AI-powered hockey analytics: breaking down shot charts, expected goals (xG), possession trends, and turning raw play-by-play data into clear visual stories. I've built a few hockey analytics dashboards using Python and various libraries to help me visualize and analyze hockey data, and I'm always looking for ways to improve my skills in this area.",
       },
     ],
     tags: [

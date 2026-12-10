@@ -2,7 +2,7 @@
 
 import { useMemo, useRef, useState } from "react";
 import { useFrame } from "@react-three/fiber";
-import { Html } from "@react-three/drei";
+import { Billboard, RoundedBox, Text } from "@react-three/drei";
 import * as THREE from "three";
 import { TOWN_GRID } from "@/data/worldData";
 import { useWorldStore } from "@/store/worldStore";
@@ -625,6 +625,45 @@ function RedPhoneBooth({
   );
 }
 
+function RegionBadge({
+  position,
+  label,
+  width,
+  visible,
+}: {
+  position: [number, number, number];
+  label: string;
+  width: number;
+  visible: boolean;
+}) {
+  return (
+    <Billboard position={position} visible={visible}>
+      <RoundedBox
+        args={[width, 0.9, 0.08]}
+        radius={0.28}
+        smoothness={3}
+        position={[0, 0, -0.05]}
+      >
+        <meshBasicMaterial
+          color="#FFFFFF"
+          transparent
+          opacity={0.92}
+          depthWrite={false}
+        />
+      </RoundedBox>
+      <Text
+        fontSize={0.6}
+        color="#1C2B29"
+        anchorX="center"
+        anchorY="middle"
+        position={[0, 0, 0.02]}
+      >
+        {label}
+      </Text>
+    </Billboard>
+  );
+}
+
 export function IslandTerrain() {
   const timeOfDay = useWorldStore((s) => s.timeOfDay);
   const spotlightMode = useWorldStore((s) => s.spotlightMode);
@@ -1055,60 +1094,36 @@ export function IslandTerrain() {
       ))}
 
       {/* Subtle Charleston Region Badges in Default Overview */}
-      {showRegionBadges && (
-        <>
-          <Html
-            position={[36.4, 1.2, -33.8]}
-            center
-            zIndexRange={[8, 0]}
-            style={{ pointerEvents: "none" }}
-          >
-            <span className="whitespace-nowrap rounded-full border border-white/80 bg-white/90 px-2.5 py-0.5 text-[11px] font-semibold text-[#1C2B29] shadow-sm backdrop-blur-sm">
-              Daniel Island
-            </span>
-          </Html>
-          <Html
-            position={[-10.4, 2.2, -23.5]}
-            center
-            zIndexRange={[8, 0]}
-            style={{ pointerEvents: "none" }}
-          >
-            <span className="whitespace-nowrap rounded-full border border-white/80 bg-white/90 px-2.5 py-0.5 text-[11px] font-semibold text-[#1C2B29] shadow-sm backdrop-blur-sm">
-              Downtown Charleston
-            </span>
-          </Html>
-          <Html
-            position={[30.5, 0.7, 8.2]}
-            center
-            zIndexRange={[8, 0]}
-            style={{ pointerEvents: "none" }}
-          >
-            <span className="whitespace-nowrap rounded-full border border-white/80 bg-white/90 px-2.5 py-0.5 text-[11px] font-semibold text-[#1C2B29] shadow-sm backdrop-blur-sm">
-              Mount Pleasant
-            </span>
-          </Html>
-          <Html
-            position={[25.4, 0.7, 19.6]}
-            center
-            zIndexRange={[8, 0]}
-            style={{ pointerEvents: "none" }}
-          >
-            <span className="whitespace-nowrap rounded-full border border-white/80 bg-white/90 px-2.5 py-0.5 text-[11px] font-semibold text-[#1C2B29] shadow-sm backdrop-blur-sm">
-              Sullivan&apos;s Island
-            </span>
-          </Html>
-          <Html
-            position={[35.4, 0.7, 19.6]}
-            center
-            zIndexRange={[8, 0]}
-            style={{ pointerEvents: "none" }}
-          >
-            <span className="whitespace-nowrap rounded-full border border-white/80 bg-white/90 px-2.5 py-0.5 text-[11px] font-semibold text-[#1C2B29] shadow-sm backdrop-blur-sm">
-              Isle of Palms (IOP)
-            </span>
-          </Html>
-        </>
-      )}
+      <RegionBadge
+        position={[36.4, 1.2, -33.8]}
+        label="Daniel Island"
+        width={5}
+        visible={showRegionBadges}
+      />
+      <RegionBadge
+        position={[-10.4, 2.2, -23.5]}
+        label="Downtown Charleston"
+        width={7}
+        visible={showRegionBadges}
+      />
+      <RegionBadge
+        position={[30.5, 0.7, 8.2]}
+        label="Mount Pleasant"
+        width={5.5}
+        visible={showRegionBadges}
+      />
+      <RegionBadge
+        position={[25.4, 0.7, 19.6]}
+        label="Sullivan's Island"
+        width={6.3}
+        visible={showRegionBadges}
+      />
+      <RegionBadge
+        position={[35.4, 0.7, 19.6]}
+        label="Isle of Palms (IOP)"
+        width={6.7}
+        visible={showRegionBadges}
+      />
     </group>
   );
 }

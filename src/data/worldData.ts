@@ -346,9 +346,9 @@ export const LANDMARKS: LandmarkConfig[] = [
     summary:
       "An arched glass conservatory cultivating interconnected agentic workflows—housing Joshua's independent Python, LangGraph, LLM, and RAG work alongside his 5-domain technical matrix.",
     metrics: [
-      { label: "Agent Stack", value: "LangGraph" },
+      { label: "Agent Stack", value: "LangChain & AWS Strands" },
       { label: "Retrieval", value: "RAG + LLMs" },
-      { label: "Frontend", value: "React / TS / Vue" },
+      { label: "Frontend", value: "React / TS" },
       { label: "Delivery", value: "Harness / Jenkins" },
     ],
     sections: [
@@ -489,30 +489,31 @@ export const LANDMARKS: LandmarkConfig[] = [
     roleTitle: "Coastal Trails & Water Enthusiast",
     organization: "Sullivan's Island, SC",
     summary:
-      "Sullivan's Island's iconic black-and-white lighthouse and marsh boardwalk—representing time spent outdoors kayaking Lowcountry creeks, exploring coastal trails, and recharging in nature.",
+      "Sullivan's Island's iconic black-and-white lighthouse and marsh boardwalk—representing time spent outdoors exploring Lowcountry creeks, coastal trails, and recharging at Home Team BBQ.",
+    images: [
+      {
+        src: "/images/sullivan/staring-down-a-fish.png",
+        alt: "Joshua holding a fish close to the camera while fishing on Lowcountry water",
+        caption: "A Lowcountry fishing catch",
+      },
+    ],
     metrics: [
-      { label: "Activity", value: "Outdoors" },
-      { label: "Water", value: "Kayaking" },
-      { label: "Landmark", value: "Lighthouse" },
+      { label: "Activity", value: "Home Team BBQ" },
+      { label: "Water", value: "Fishing" },
+      { label: "Landmark", value: "Dun Leaveys" },
       { label: "Island", value: "Sullivan's" },
     ],
     sections: [
       {
         heading: "Time Outdoors",
-        body: "Spending time outside in Charleston's coastal air—paddling tidal creeks, walking marsh boardwalks, and soaking up Lowcountry sunsets.",
+        body: "Spending time outside in Charleston's coastal air fishing tidal creeks, duck hunting, and ripping my little jon boat around with the family.",
       },
       {
         heading: "Sullivan's Island Landmark",
         body: "Anchored by the distinct triangular Charleston Light and breezy dune trails just across the Ben Sawyer Bridge from Mount Pleasant.",
       },
     ],
-    tags: [
-      "Outdoors",
-      "Kayaking",
-      "Coastal Trails",
-      "Sullivan's Island",
-      "Lowcountry",
-    ],
+    tags: ["Home Team BBQ", "Fishing", "Dun Leaveys", "Sullivan's"],
   },
   {
     id: "iop-family-cottage",

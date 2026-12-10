@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#EAF5F8" />
+      <stop offset="100%" stop-color="#D4ECE4" />
+    </linearGradient>
+    <linearGradient id="jacket" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#234236" />
+      <stop offset="100%" stop-color="#3D7A5E" />
+    </linearGradient>
+  </defs>
+  <rect width="160" height="160" rx="80" fill="url(#bg)" />
+  <circle cx="80" cy="80" r="74" fill="none" stroke="#EB5E47" stroke-opacity="0.28" stroke-width="3" />
+  <!-- Shoulders -->
+  <path d="M28 148 C30 116, 52 104, 80 104 C108 104, 130 116, 132 148 Z" fill="url(#jacket)" />
+  <!-- Collar -->
+  <path d="M62 105 L80 124 L98 105 Z" fill="#F6F3EA" />
+  <!-- Neck & Head -->
+  <rect x="69" y="84" width="22" height="24" rx="10" fill="#E8BFA2" />
+  <circle cx="80" cy="66" r="27" fill="#F0CBB0" />
+  <!-- Hair -->
+  <path d="M52 64 C52 40, 66 32, 82 33 C98 34, 108 44, 108 62 C104 50, 93 46, 79 47 C66 48, 57 53, 52 64 Z" fill="#2E2622" />
+  <!-- Glasses / friendly eyes -->
+  <circle cx="70" cy="65" r="3" fill="#1C2B29" />
+  <circle cx="90" cy="65" r="3" fill="#1C2B29" />
+  <path d="M71 78 Q80 84 89 78" fill="none" stroke="#9C604E" stroke-width="2.6" stroke-linecap="round" />
+  <!-- Charleston Palmetto badge -->
+  <circle cx="118" cy="120" r="14" fill="#FFF4CC" stroke="#E0A94B" stroke-width="2" />
+  <path d="M118 128 L118 115 M118 116 L111 112 M118 116 L125 112 M118 118 L112 120 M118 118 L124 120" stroke="#3D7A5E" stroke-width="2" stroke-linecap="round" />
+</svg>

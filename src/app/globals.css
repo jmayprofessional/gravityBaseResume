@@ -1,0 +1,70 @@
+@import "@fontsource-variable/fraunces";
+@import "@fontsource-variable/plus-jakarta-sans";
+@import "@fontsource-variable/jetbrains-mono";
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Fraunces Variable", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans Variable", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --color-cream: #F6F3EA;
+  --color-curb: #DDD7C8;
+  --color-emerald: #3D7A5E;
+  --color-coral: #EB5E47;
+  --color-water: #4EC2D9;
+  --color-ink: #1C2B29;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow-x: hidden;
+  background-color: #EAF5F8;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Subtle custom scrollbars for floating editorial modals */
+.editorial-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.editorial-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.editorial-scroll::-webkit-scrollbar-thumb {
+  background: rgba(28, 43, 41, 0.16);
+  border-radius: 9999px;
+}
+.editorial-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(28, 43, 41, 0.3);
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 3.6s ease-in-out infinite;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    overflow: visible !important;
+  }
+}

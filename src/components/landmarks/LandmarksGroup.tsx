@@ -11,6 +11,7 @@ import { SociologyAmphitheaterLandmark } from "./SociologyAmphitheaterLandmark";
 import { CharlestonHockeyArenaLandmark } from "./CharlestonHockeyArenaLandmark";
 import { SullivansOutdoorsLandmark } from "./SullivansOutdoorsLandmark";
 import { IopFamilyCottageLandmark } from "./IopFamilyCottageLandmark";
+import { MarionSquareSoccerLandmark } from "./MarionSquareSoccerLandmark";
 
 export function LandmarksGroup() {
   return (
@@ -26,6 +27,7 @@ export function LandmarksGroup() {
       <CharlestonHockeyArenaLandmark />
       <SullivansOutdoorsLandmark />
       <IopFamilyCottageLandmark />
+      <MarionSquareSoccerLandmark />
     </group>
   );
 }

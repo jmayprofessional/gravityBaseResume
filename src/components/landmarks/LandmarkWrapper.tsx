@@ -11,13 +11,19 @@ interface LandmarkWrapperProps {
   config: LandmarkConfig;
   pinHeight: number;
   ringRadius?: number;
-  children: (ctx: { windowGlow: number; isActive: boolean }) => React.ReactNode;
+  showRing?: boolean;
+  children: (ctx: {
+    windowGlow: number;
+    isActive: boolean;
+    spotlightMode: boolean;
+  }) => React.ReactNode;
 }
 
 export function LandmarkWrapper({
   config,
   pinHeight,
   ringRadius = 3.85,
+  showRing = true,
   children,
 }: LandmarkWrapperProps) {
   const groupRef = useRef<THREE.Group>(null);
@@ -92,7 +98,7 @@ export function LandmarkWrapper({
       }}
     >
       {/* Accent ground ring when hovered, selected, or in Spotlight Mode */}
-      {(isActive || spotlightMode) && (
+      {showRing && (isActive || spotlightMode) && (
         <mesh position={[0, 0.07, 0]} rotation={[-Math.PI / 2, 0, 0]}>
           <ringGeometry args={[ringRadius - 0.16, ringRadius, 40]} />
           <meshBasicMaterial
@@ -114,7 +120,9 @@ export function LandmarkWrapper({
         />
       )}
 
-      <group ref={groupRef}>{children({ windowGlow, isActive })}</group>
+      <group ref={groupRef}>
+        {children({ windowGlow, isActive, spotlightMode })}
+      </group>
 
       {showPin && (
         <Html

@@ -9,7 +9,8 @@ export type LandmarkId =
   | "sociology-amphitheater"
   | "charleston-hockey-arena"
   | "sullivans-outdoors"
-  | "iop-family-cottage";
+  | "iop-family-cottage"
+  | "marion-square-soccer";
 
 export type LandmarkCategory =
   | "Overview"

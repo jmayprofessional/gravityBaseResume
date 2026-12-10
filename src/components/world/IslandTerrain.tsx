@@ -162,56 +162,9 @@ function StreetLamp({
   );
 }
 
-function ParkBench({
-  position,
-  rotation = 0,
-}: {
-  position: [number, number, number];
-  rotation?: number;
-}) {
-  return (
-    <group position={position} rotation={[0, rotation, 0]}>
-      <mesh position={[0, 0.22, 0]} castShadow>
-        <boxGeometry args={[0.85, 0.07, 0.32]} />
-        <meshStandardMaterial color="#B5835A" roughness={0.82} />
-      </mesh>
-      <mesh position={[0, 0.39, -0.13]} rotation={[-0.15, 0, 0]} castShadow>
-        <boxGeometry args={[0.85, 0.24, 0.06]} />
-        <meshStandardMaterial color="#B5835A" roughness={0.82} />
-      </mesh>
-      <mesh position={[-0.33, 0.11, 0]} castShadow>
-        <boxGeometry args={[0.06, 0.22, 0.28]} />
-        <meshStandardMaterial color="#2A3E3A" roughness={0.6} />
-      </mesh>
-      <mesh position={[0.33, 0.11, 0]} castShadow>
-        <boxGeometry args={[0.06, 0.22, 0.28]} />
-        <meshStandardMaterial color="#2A3E3A" roughness={0.6} />
-      </mesh>
-    </group>
-  );
-}
-
 function MarionSquarePark() {
-  const duck1Ref = useRef<THREE.Group>(null);
-  const duck2Ref = useRef<THREE.Group>(null);
-
-  useFrame(({ clock }) => {
-    const t = clock.getElapsedTime();
-    if (duck1Ref.current) {
-      duck1Ref.current.position.x = -1.4 + Math.cos(t * 0.7) * 0.52;
-      duck1Ref.current.position.z = -0.2 + Math.sin(t * 0.7) * 0.38;
-      duck1Ref.current.rotation.y = -t * 0.7;
-    }
-    if (duck2Ref.current) {
-      duck2Ref.current.position.x = -1.4 + Math.cos(t * 0.7 + 2.6) * 0.44;
-      duck2Ref.current.position.z = -0.2 + Math.sin(t * 0.7 + 2.6) * 0.32;
-      duck2Ref.current.rotation.y = -(t * 0.7 + 2.6);
-    }
-  });
-
   return (
     <group position={TOWN_GRID.parkCenter}>
-      {/* Stone curb & park lawn */}
       <mesh position={[0, 0.015, 0]} receiveShadow>
         <boxGeometry args={[8.1, 0.06, 8.1]} />
         <meshStandardMaterial color="#DDD7C8" roughness={0.82} />
@@ -220,85 +173,6 @@ function MarionSquarePark() {
         <boxGeometry args={[7.7, 0.04, 7.7]} />
         <meshStandardMaterial color="#407F61" roughness={0.85} />
       </mesh>
-
-      {/* Duck Pond */}
-      <group position={[-1.4, 0.06, -0.2]}>
-        <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
-          <circleGeometry args={[1.75, 24]} />
-          <meshStandardMaterial color="#DDD7C8" roughness={0.82} />
-        </mesh>
-        <mesh position={[0, 0.015, 0]} rotation={[-Math.PI / 2, 0, 0]}>
-          <circleGeometry args={[1.5, 24]} />
-          <meshStandardMaterial
-            color="#4EC2D9"
-            roughness={0.22}
-            metalness={0.12}
-          />
-        </mesh>
-        <group position={[0, 0.14, 0]} rotation={[0, 0.35, 0]}>
-          <mesh position={[0, 0.16, 0]} castShadow>
-            <boxGeometry args={[2.1, 0.09, 0.64]} />
-            <meshStandardMaterial color="#B98456" roughness={0.82} />
-          </mesh>
-          <mesh position={[0, 0.38, 0.28]} castShadow>
-            <boxGeometry args={[1.95, 0.06, 0.05]} />
-            <meshStandardMaterial color="#8E5F39" roughness={0.84} />
-          </mesh>
-          <mesh position={[0, 0.38, -0.28]} castShadow>
-            <boxGeometry args={[1.95, 0.06, 0.05]} />
-            <meshStandardMaterial color="#8E5F39" roughness={0.84} />
-          </mesh>
-        </group>
-      </group>
-
-      {/* Animated Ducks */}
-      <group ref={duck1Ref} position={[-1.4, 0.1, -0.2]}>
-        <mesh castShadow>
-          <sphereGeometry args={[0.1, 8, 6]} />
-          <meshStandardMaterial color="#FFFFFF" roughness={0.7} />
-        </mesh>
-        <mesh position={[0.08, 0.09, 0]}>
-          <sphereGeometry args={[0.06, 8, 6]} />
-          <meshStandardMaterial color="#FFFFFF" roughness={0.7} />
-        </mesh>
-      </group>
-      <group ref={duck2Ref} position={[-1.0, 0.1, 0.1]}>
-        <mesh castShadow>
-          <sphereGeometry args={[0.09, 8, 6]} />
-          <meshStandardMaterial color="#FFF6E0" roughness={0.7} />
-        </mesh>
-        <mesh position={[0.07, 0.08, 0]}>
-          <sphereGeometry args={[0.055, 8, 6]} />
-          <meshStandardMaterial color="#FFF6E0" roughness={0.7} />
-        </mesh>
-      </group>
-
-      {/* Terracotta Court */}
-      <group position={[1.7, 0.065, 0.2]}>
-        <mesh receiveShadow>
-          <boxGeometry args={[2.8, 0.05, 3.7]} />
-          <meshStandardMaterial color="#D97A54" roughness={0.8} />
-        </mesh>
-        <mesh position={[0, 0.032, 0]}>
-          <boxGeometry args={[2.45, 0.01, 0.07]} />
-          <meshStandardMaterial color="#FFFFFF" roughness={0.6} />
-        </mesh>
-        <mesh position={[0, 0.72, -1.7]} castShadow>
-          <cylinderGeometry args={[0.045, 0.055, 1.4, 6]} />
-          <meshStandardMaterial color="#2F3E46" roughness={0.5} />
-        </mesh>
-        <mesh position={[0, 1.32, -1.56]} castShadow>
-          <boxGeometry args={[0.65, 0.4, 0.05]} />
-          <meshStandardMaterial color="#FFFFFF" roughness={0.5} />
-        </mesh>
-      </group>
-
-      <ParkBench position={[-1.1, 0.05, 2.75]} rotation={0} />
-      <ParkBench position={[1.4, 0.05, -2.65]} rotation={Math.PI} />
-      <CanopyTree position={[-3.1, 0.05, -2.9]} variant="lime" scale={1.05} />
-      <CanopyTree position={[3.1, 0.05, -2.8]} variant="blossom" scale={0.95} />
-      <CanopyTree position={[-3.1, 0.05, 2.8]} variant="pine" scale={0.98} />
-      <SabalPalmetto position={[3.1, 0.05, 2.8]} scale={0.96} lean={0.08} />
     </group>
   );
 }

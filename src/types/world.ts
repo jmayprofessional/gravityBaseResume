@@ -32,6 +32,12 @@ export interface LandmarkSection {
   body: string;
 }
 
+export interface LandmarkImage {
+  src: string;
+  alt: string;
+  caption: string;
+}
+
 export interface LandmarkLink {
   label: string;
   href: string;
@@ -57,6 +63,7 @@ export interface LandmarkConfig {
   metrics: LandmarkMetric[];
   sections: LandmarkSection[];
   tags: string[];
+  images?: LandmarkImage[];
   links?: LandmarkLink[];
 }
 

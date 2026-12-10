@@ -1,8 +1,11 @@
 "use client";
 
+import Image from "next/image";
+import { useState } from "react";
 import { ArrowLeft, ArrowRight, ExternalLink, X } from "lucide-react";
 import { LANDMARK_BY_ID, LANDMARKS } from "@/data/worldData";
 import { useWorldStore } from "@/store/worldStore";
+import type { LandmarkConfig } from "@/types/world";
 
 export function LandmarkDetailPanel() {
   const selectedLandmark = useWorldStore((s) => s.selectedLandmark);
@@ -53,6 +56,10 @@ export function LandmarkDetailPanel() {
       {/* Scrollable Body */}
       <div className="editorial-scroll flex-1 space-y-4 overflow-y-auto px-5 py-4">
         <p className="text-sm leading-relaxed text-[#354945]">{cfg.summary}</p>
+
+        {cfg.images && cfg.images.length > 0 && (
+          <LandmarkImageCarousel key={cfg.id} images={cfg.images} />
+        )}
 
         {/* Tinted Metrics Grid */}
         <div className="grid grid-cols-2 gap-2.5">
@@ -139,5 +146,81 @@ export function LandmarkDetailPanel() {
         </button>
       </div>
     </aside>
+  );
+}
+
+function LandmarkImageCarousel({
+  images,
+}: {
+  images: NonNullable<LandmarkConfig["images"]>;
+}) {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const activeImage = images[activeIndex];
+
+  const showPrevious = () => {
+    setActiveIndex((index) => (index - 1 + images.length) % images.length);
+  };
+  const showNext = () => {
+    setActiveIndex((index) => (index + 1) % images.length);
+  };
+
+  return (
+    <section
+      aria-label="Shimano career photos"
+      aria-roledescription="carousel"
+      className="space-y-2"
+    >
+      <div className="relative aspect-square overflow-hidden rounded-2xl bg-[#EAF5F8]">
+        <Image
+          src={activeImage.src}
+          alt={activeImage.alt}
+          fill
+          sizes="(max-width: 768px) 90vw, 370px"
+          className="object-contain"
+        />
+        <button
+          type="button"
+          onClick={showPrevious}
+          aria-label="Show previous Shimano photo"
+          className="absolute left-2 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-[#1C2B29] shadow transition-colors hover:bg-white"
+        >
+          <ArrowLeft className="h-4 w-4" />
+        </button>
+        <button
+          type="button"
+          onClick={showNext}
+          aria-label="Show next Shimano photo"
+          className="absolute right-2 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-[#1C2B29] shadow transition-colors hover:bg-white"
+        >
+          <ArrowRight className="h-4 w-4" />
+        </button>
+      </div>
+
+      <div className="flex items-center justify-between gap-3">
+        <p aria-live="polite" className="text-xs font-medium text-[#425752]">
+          {activeImage.caption}
+        </p>
+        <span className="shrink-0 font-mono text-[11px] text-[#5B6E69]">
+          {activeIndex + 1} / {images.length}
+        </span>
+      </div>
+
+      <div className="flex justify-center gap-2">
+        {images.map((image, index) => (
+          <button
+            key={image.src}
+            type="button"
+            onClick={() => setActiveIndex(index)}
+            aria-label={`Show photo ${index + 1}: ${image.caption}`}
+            aria-current={index === activeIndex ? "true" : undefined}
+            className={`h-2 rounded-full transition-all ${
+              index === activeIndex
+                ? "w-5 bg-[#1C2B29]"
+                : "w-2 bg-[#1C2B29]/25 hover:bg-[#1C2B29]/50"
+            }`}
+          />
+        ))}
+      </div>
+    </section>
   );
 }

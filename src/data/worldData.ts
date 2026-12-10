@@ -286,6 +286,23 @@ export const LANDMARKS: LandmarkConfig[] = [
     organization: "Shimano North America Fishing",
     summary:
       "A Lowcountry coastal boardwalk jutting into Charleston Harbor—celebrating digital product leadership across Shimano, G.Loomis, and PowerPro.",
+    images: [
+      {
+        src: "/images/shimano/on-the-water.jpg",
+        alt: "Joshua on a fishing trip wearing Shimano gear with a bird perched on his finger",
+        caption: "A day on the water",
+      },
+      {
+        src: "/images/shimano/icast-team.jpg",
+        alt: "Joshua and colleagues celebrating together at an American Sportfishing Association event",
+        caption: "An ICAST team celebration",
+      },
+      {
+        src: "/images/shimano/retailer-conversation.jpg",
+        alt: "Joshua at a Shimano booth discussing fishing equipment with attendees",
+        caption: "Connecting with retailers at a Shimano trade show",
+      },
+    ],
     metrics: [
       { label: "Websites Managed", value: "7 Sites" },
       { label: "Field Research", value: "18+ Retailers" },

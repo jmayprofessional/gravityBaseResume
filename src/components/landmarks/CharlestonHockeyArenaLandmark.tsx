@@ -4,11 +4,13 @@ import { useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 import { LANDMARK_BY_ID } from "@/data/worldData";
+import { useWorldStore } from "@/store/worldStore";
 import { LandmarkWrapper } from "./LandmarkWrapper";
 import { PlinthBase, SunlitWindow } from "./ArchPrimitives";
 
 export function CharlestonHockeyArenaLandmark() {
   const config = LANDMARK_BY_ID["charleston-hockey-arena"];
+  const toggleRinkMode = useWorldStore((s) => s.toggleRinkMode);
   const skater1Ref = useRef<THREE.Group>(null);
   const skater2Ref = useRef<THREE.Group>(null);
   const puckRef = useRef<THREE.Mesh>(null);
@@ -36,7 +38,12 @@ export function CharlestonHockeyArenaLandmark() {
   });
 
   return (
-    <LandmarkWrapper config={config} pinHeight={6.6} ringRadius={3.9}>
+    <LandmarkWrapper
+      config={config}
+      pinHeight={6.6}
+      ringRadius={3.9}
+      onSelect={toggleRinkMode}
+    >
       {({ windowGlow }) => (
         <group>
           <PlinthBase width={7.0} depth={6.4} height={0.24} color="#EAE4D6" />

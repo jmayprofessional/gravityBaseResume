@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useWorldStore } from "@/store/worldStore";
 
 export function CloudLoader() {
+  const rinkMode = useWorldStore((s) => s.rinkMode);
   const isLoaded = useWorldStore((s) => s.isLoaded);
   const hasEntered = useWorldStore((s) => s.hasEntered);
   const setIsLoaded = useWorldStore((s) => s.setIsLoaded);
@@ -35,7 +36,9 @@ export function CloudLoader() {
       {/* Subtle permanent atmospheric corner clouds */}
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed inset-x-0 top-0 z-10 flex justify-between overflow-hidden px-2 pt-1 opacity-75"
+        className={`pointer-events-none fixed inset-x-0 top-0 z-10 flex justify-between overflow-hidden px-2 pt-1 opacity-75 ${
+          rinkMode ? "hidden" : ""
+        }`}
       >
         <svg
           viewBox="0 0 260 95"

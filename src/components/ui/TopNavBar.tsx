@@ -11,6 +11,7 @@ export function TopNavBar() {
   const selectedLandmark = useWorldStore((s) => s.selectedLandmark);
   const directoryOpen = useWorldStore((s) => s.directoryOpen);
   const spotlightMode = useWorldStore((s) => s.spotlightMode);
+  const rinkMode = useWorldStore((s) => s.rinkMode);
   const viewMode = useWorldStore((s) => s.viewMode);
 
   const toggleDirectory = useWorldStore((s) => s.toggleDirectory);
@@ -20,6 +21,7 @@ export function TopNavBar() {
   const toggleSpotlightMode = useWorldStore((s) => s.toggleSpotlightMode);
   const resetCamera = useWorldStore((s) => s.resetCamera);
   const closeAllOverlays = useWorldStore((s) => s.closeAllOverlays);
+  const toggleRinkMode = useWorldStore((s) => s.toggleRinkMode);
   const setViewMode = useWorldStore((s) => s.setViewMode);
 
   const dropdownRef = useRef<HTMLDivElement>(null);
@@ -52,11 +54,12 @@ export function TopNavBar() {
       <button
         type="button"
         onClick={() => {
+          if (rinkMode) toggleRinkMode();
           setViewMode("3d");
           resetCamera();
         }}
-        title={`${PROFILE.name} — Reset Charleston Overview`}
-        aria-label="Reset Charleston Overview"
+        title={`${PROFILE.name} — Return to Charleston Overview`}
+        aria-label="Return to Charleston Overview"
         className="pointer-events-auto flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/80 bg-white/95 shadow-[0_6px_24px_rgba(28,43,41,0.12)] backdrop-blur-md transition-transform hover:scale-105 sm:h-11 sm:w-11"
       >
         <span className="font-serif flex h-6.5 w-6.5 items-center justify-center rounded-full border-2 border-[#E0B24C] bg-[#234236] text-[11px] font-bold tracking-tight text-[#FFF4CC] sm:h-8 sm:w-8 sm:text-xs">
@@ -70,7 +73,7 @@ export function TopNavBar() {
           aria-label="Primary Navigation"
           className="flex items-center gap-0.5 rounded-full border border-white/80 bg-white/95 px-1 py-1 shadow-[0_8px_28px_rgba(28,43,41,0.12)] backdrop-blur-md sm:gap-1 sm:px-2.5 sm:py-1.5"
         >
-          <button
+          {!rinkMode && <button
             type="button"
             onClick={toggleDirectory}
             aria-expanded={directoryOpen}
@@ -87,9 +90,9 @@ export function TopNavBar() {
                 directoryOpen ? "rotate-180" : ""
               }`}
             />
-          </button>
+          </button>}
 
-          <span className="mx-0.5 h-3.5 w-px bg-[#1C2B29]/10 sm:h-4" />
+          {!rinkMode && <span className="mx-0.5 h-3.5 w-px bg-[#1C2B29]/10 sm:h-4" />}
 
           {navModalButtons.map((btn) => {
             const isActive = activeModal === btn.id;
@@ -176,7 +179,7 @@ export function TopNavBar() {
       </div>
 
       {/* Top-Right Circular Spotlight Eye / Close Button */}
-      {hasOpenOverlay ? (
+      {rinkMode ? null : hasOpenOverlay ? (
         <button
           type="button"
           onClick={closeAllOverlays}

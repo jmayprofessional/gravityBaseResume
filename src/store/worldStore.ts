@@ -8,6 +8,7 @@ interface WorldState {
   isLoaded: boolean;
   hasEntered: boolean;
   timeOfDay: TimeOfDay;
+  rinkMode: boolean;
   viewMode: ViewMode;
   soundEnabled: boolean;
   directoryOpen: boolean;
@@ -20,6 +21,7 @@ interface WorldState {
   setIsLoaded: (loaded: boolean) => void;
   setHasEntered: (entered: boolean) => void;
   toggleTimeOfDay: () => void;
+  toggleRinkMode: () => void;
   setTimeOfDay: (mode: TimeOfDay) => void;
   setViewMode: (mode: ViewMode) => void;
   toggleViewMode: () => void;
@@ -41,6 +43,7 @@ export const useWorldStore = create<WorldState>((set, get) => ({
   isLoaded: false,
   hasEntered: false,
   timeOfDay: "day",
+  rinkMode: false,
   viewMode: "3d",
   soundEnabled: false,
   directoryOpen: false,
@@ -62,6 +65,16 @@ export const useWorldStore = create<WorldState>((set, get) => ({
 
   toggleTimeOfDay: () =>
     set((s) => ({ timeOfDay: s.timeOfDay === "day" ? "sunset" : "day" })),
+
+  toggleRinkMode: () =>
+    set((s) => ({
+      rinkMode: !s.rinkMode,
+      viewMode: "3d",
+      directoryOpen: false,
+      selectedLandmark: null,
+      activeModal: null,
+      spotlightMode: false,
+    })),
 
   setTimeOfDay: (mode) => set({ timeOfDay: mode }),
 

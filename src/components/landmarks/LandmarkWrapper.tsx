@@ -12,6 +12,7 @@ interface LandmarkWrapperProps {
   pinHeight: number;
   ringRadius?: number;
   showRing?: boolean;
+  onSelect?: () => void;
   children: (ctx: {
     windowGlow: number;
     isActive: boolean;
@@ -24,6 +25,7 @@ export function LandmarkWrapper({
   pinHeight,
   ringRadius = 3.85,
   showRing = true,
+  onSelect,
   children,
 }: LandmarkWrapperProps) {
   const groupRef = useRef<THREE.Group>(null);
@@ -43,6 +45,14 @@ export function LandmarkWrapper({
   const isHovered = hoveredLandmark === config.id;
   const isActive = isSelected || isHovered;
   const isSunset = timeOfDay === "sunset";
+
+  const selectLandmark = () => {
+    if (onSelect) {
+      onSelect();
+    } else {
+      setSelectedLandmark(config.id);
+    }
+  };
 
   const showPin =
     selectedLandmark === null &&
@@ -94,7 +104,7 @@ export function LandmarkWrapper({
       onClick={(e) => {
         e.stopPropagation();
         if (e.delta > 6) return;
-        setSelectedLandmark(config.id);
+        selectLandmark();
       }}
     >
       {/* Accent ground ring when hovered, selected, or in Spotlight Mode */}
@@ -135,7 +145,7 @@ export function LandmarkWrapper({
             type="button"
             onClick={(e) => {
               e.stopPropagation();
-              setSelectedLandmark(config.id);
+              selectLandmark();
             }}
             className="group relative flex items-center gap-2 whitespace-nowrap rounded-full border border-black/5 bg-white px-3 py-1.5 text-xs font-semibold text-[#1C2B29] shadow-[0_6px_20px_rgba(28,43,41,0.16)] transition-transform duration-150 hover:scale-105"
           >

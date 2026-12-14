@@ -9,6 +9,7 @@ import { StoryModal } from "./StoryModal";
 import { ResumeModal } from "./ResumeModal";
 import { ContactModal } from "./ContactModal";
 import { AtlasFallbackView } from "./AtlasFallbackView";
+import { RinkShowcasePanel } from "./RinkShowcasePanel";
 
 export function WorldHUD() {
   const closeAllOverlays = useWorldStore((s) => s.closeAllOverlays);
@@ -54,6 +55,7 @@ export function WorldHUD() {
       <ResumeModal />
       <ContactModal />
       <AtlasFallbackView />
+      <RinkShowcasePanel />
     </div>
   );
 }

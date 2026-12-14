@@ -59,6 +59,12 @@ body {
   animation: floatSlow 3.6s ease-in-out infinite;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .animate-pulse {
+    animation: none !important;
+  }
+}
+
 @media print {
   .no-print {
     display: none !important;

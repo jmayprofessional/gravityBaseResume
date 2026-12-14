@@ -11,6 +11,7 @@ import { CameraRig } from "./CameraRig";
 import { CloudLoader } from "./CloudLoader";
 import { AmbientAudio } from "./AmbientAudio";
 import { LandmarksGroup } from "@/components/landmarks/LandmarksGroup";
+import { RinkExperience } from "./RinkExperience";
 
 interface ErrorBoundaryState {
   hasError: boolean;
@@ -94,6 +95,7 @@ function SceneLighting() {
 }
 
 export function WorldCanvas() {
+  const rinkMode = useWorldStore((s) => s.rinkMode);
   const viewMode = useWorldStore((s) => s.viewMode);
   const setViewMode = useWorldStore((s) => s.setViewMode);
   const setSelectedLandmark = useWorldStore((s) => s.setSelectedLandmark);
@@ -138,12 +140,18 @@ export function WorldCanvas() {
               setDirectoryOpen(false);
             }}
           >
-            <SceneLighting />
-            <IslandTerrain />
-            <CharlestonBridges />
-            <LandmarksGroup />
-            <AmbientLife />
-            <CameraRig />
+            {rinkMode ? (
+              <RinkExperience />
+            ) : (
+              <>
+                <SceneLighting />
+                <IslandTerrain />
+                <CharlestonBridges />
+                <LandmarksGroup />
+                <AmbientLife />
+                <CameraRig />
+              </>
+            )}
           </Canvas>
         </WebGLErrorBoundary>
       )}

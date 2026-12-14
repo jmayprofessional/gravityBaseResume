@@ -5,16 +5,23 @@ import { useState } from "react";
 import { ArrowLeft, ArrowRight, ExternalLink, X } from "lucide-react";
 import { LANDMARK_BY_ID, LANDMARKS } from "@/data/worldData";
 import { useWorldStore } from "@/store/worldStore";
-import type { LandmarkConfig } from "@/types/world";
+import type { LandmarkConfig, LandmarkId } from "@/types/world";
 
-export function LandmarkDetailPanel() {
+export function LandmarkDetailPanel({
+  landmarkOverride,
+  onClose,
+}: {
+  landmarkOverride?: LandmarkId;
+  onClose?: () => void;
+} = {}) {
   const selectedLandmark = useWorldStore((s) => s.selectedLandmark);
   const setSelectedLandmark = useWorldStore((s) => s.setSelectedLandmark);
   const stepTour = useWorldStore((s) => s.stepTour);
+  const activeLandmark = landmarkOverride ?? selectedLandmark;
 
-  if (!selectedLandmark) return null;
+  if (!activeLandmark) return null;
 
-  const cfg = LANDMARK_BY_ID[selectedLandmark];
+  const cfg = LANDMARK_BY_ID[activeLandmark];
 
   return (
     <aside
@@ -45,7 +52,13 @@ export function LandmarkDetailPanel() {
 
         <button
           type="button"
-          onClick={() => setSelectedLandmark(null)}
+          onClick={() => {
+            if (onClose) {
+              onClose();
+            } else {
+              setSelectedLandmark(null);
+            }
+          }}
           aria-label="Close landmark card"
           className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#F6F3EA] text-[#354945] transition-colors hover:bg-[#EAE4D6] hover:text-[#1C2B29]"
         >
@@ -126,7 +139,8 @@ export function LandmarkDetailPanel() {
       </div>
 
       {/* Guided Tour Footer */}
-      <div className="flex items-center justify-between border-t border-[#1C2B29]/8 bg-[#FAF8F3] px-4 py-3">
+      {!landmarkOverride && (
+        <div className="flex items-center justify-between border-t border-[#1C2B29]/8 bg-[#FAF8F3] px-4 py-3">
         <button
           type="button"
           onClick={() => stepTour(-1)}
@@ -148,7 +162,8 @@ export function LandmarkDetailPanel() {
           Next
           <ArrowRight className="h-3.5 w-3.5" />
         </button>
-      </div>
+        </div>
+      )}
     </aside>
   );
 }
